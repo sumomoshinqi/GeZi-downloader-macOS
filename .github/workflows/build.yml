@@ -1,0 +1,46 @@
+name: Build, Test & Package (macOS)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Build Release (0 errors)
+        run: swift build -c release
+
+      - name: Run XCTest suite
+        run: swift test
+
+      - name: Run gezi-probe selfcheck
+        run: .build/release/gezi-probe selfcheck
+
+      - name: Package macOS release (.app, .zip, .dmg, SHA256, SBOM)
+        run: python3 tools/package_release.py --out artifacts
+
+      - name: Verify SHA256SUMS
+        working-directory: artifacts
+        run: shasum -a 256 -c SHA256SUMS.txt
+
+      - name: Upload macOS build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeZi-macOS-artifacts
+          path: |
+            artifacts/*.zip
+            artifacts/*.dmg
+            artifacts/*.sha256
+            artifacts/SHA256SUMS.txt
+            artifacts/sbom.json

@@ -1,0 +1,32 @@
+# macOS & SwiftPM
+.DS_Store
+.build/
+.swiftpm/
+*.xcodeproj
+*.xcworkspace
+DerivedData/
+xcuserdata/
+
+# Build & Release artifacts
+artifacts/
+dist/
+build/
+*.app
+*.dmg
+*.zip
+*.sha256
+*.icns
+
+# User runtime data (never commit credentials, logs, or history)
+*.config.json
+*.state.json
+*.geziresume
+*.log
+*.bak
+accounts/
+Downloads/
+.gezi/
+
+# Python
+__pycache__/
+*.pyc
