@@ -251,18 +251,22 @@ public struct MainView: View {
         let disk = appState.currentDiskMedia
 
         return VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 6) {
+            HStack(spacing: 5) {
                 Image(systemName: verdict.ready ? "shield.checkered" : "internaldrive")
                     .font(.system(size: 11.5, weight: .semibold))
                     .foregroundColor(verdict.ready ? (verdict.redLine > 0 ? p.warning : p.success) : p.primary)
                 Text(verdict.ready ? "风控参谋 · \(activePan.shortName)" : "存储介质")
                     .font(.system(size: 11.5, weight: .semibold))
                     .foregroundColor(p.textPrimary)
-                Spacer()
+                    .lineLimit(1)
+                    .layoutPriority(1)
+                Spacer(minLength: 4)
                 if appState.totalSpeedBps > 0 {
                     Text(FormatUtil.speed(appState.totalSpeedBps))
                         .font(.system(size: 10, weight: .semibold, design: .monospaced))
                         .foregroundColor(p.success)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
             }
 

@@ -140,7 +140,7 @@ public struct SettingsView: View {
                     .frame(width: 108)
                 }
 
-                Toggle(isOn: $appState.settings.useSystemProxy) {
+                HStack(alignment: .center, spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("使用系统代理")
                             .font(.system(size: 12.5))
@@ -148,9 +148,13 @@ public struct SettingsView: View {
                         Text("默认直连以启用多路独立 TCP 加速；开启代理时将走系统代理通道")
                             .font(.system(size: 11))
                             .foregroundColor(p.textTertiary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
+                    Spacer()
+                    Toggle("", isOn: $appState.settings.useSystemProxy)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
                 }
-                .toggleStyle(.switch)
             }
         }
     }
@@ -183,7 +187,7 @@ public struct SettingsView: View {
                     }
                 }
 
-                Toggle(isOn: $appState.settings.autoCleanTransfer) {
+                HStack(alignment: .center, spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("下载完成后自动清理网盘临时转存副本")
                             .font(.system(size: 12.5))
@@ -192,10 +196,13 @@ public struct SettingsView: View {
                             .font(.system(size: 11))
                             .foregroundColor(p.textTertiary)
                     }
+                    Spacer()
+                    Toggle("", isOn: $appState.settings.autoCleanTransfer)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
                 }
-                .toggleStyle(.switch)
 
-                Toggle(isOn: $appState.settings.strictVerify) {
+                HStack(alignment: .center, spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("严格哈希校验（SHA-256 / SHA-1 / MD5）")
                             .font(.system(size: 12.5))
@@ -204,8 +211,11 @@ public struct SettingsView: View {
                             .font(.system(size: 11))
                             .foregroundColor(p.textTertiary)
                     }
+                    Spacer()
+                    Toggle("", isOn: $appState.settings.strictVerify)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
                 }
-                .toggleStyle(.switch)
 
                 Divider()
 
@@ -254,7 +264,7 @@ public struct SettingsView: View {
                     .frame(width: 220)
                 }
 
-                Toggle(isOn: $appState.settings.clipboardMonitor) {
+                HStack(alignment: .center, spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("自动监听剪贴板分享链接")
                             .font(.system(size: 12.5))
@@ -263,10 +273,13 @@ public struct SettingsView: View {
                             .font(.system(size: 11))
                             .foregroundColor(p.textTertiary)
                     }
+                    Spacer()
+                    Toggle("", isOn: $appState.settings.clipboardMonitor)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
                 }
-                .toggleStyle(.switch)
 
-                Toggle(isOn: $appState.settings.preventSleepWhileDownloading) {
+                HStack(alignment: .center, spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("下载期间防止 Mac 自动休眠")
                             .font(.system(size: 12.5))
@@ -274,9 +287,13 @@ public struct SettingsView: View {
                         Text("使用 macOS IOKit 电源断言，所有任务结束后自动恢复正常休眠")
                             .font(.system(size: 11))
                             .foregroundColor(p.textTertiary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
+                    Spacer()
+                    Toggle("", isOn: $appState.settings.preventSleepWhileDownloading)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
                 }
-                .toggleStyle(.switch)
             }
         }
     }

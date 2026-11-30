@@ -15,6 +15,18 @@
 
 ---
 
+## 📸 界面预览（macOS 原生 Retina 实机截图）
+
+| 分享链接解析与多选下载（浅色模式） | 高并发多段分片任务与脱敏日志（深色模式） |
+|---|---|
+| ![下载页](docs/screenshots/01-download-light.png) | ![任务页](docs/screenshots/02-tasks-dark.png) |
+
+| 四网盘账号中心与协议能力（深色模式） | 三档并发、磁盘检测与 IINA 边下边播（浅色模式） |
+|---|---|
+| ![账号中心](docs/screenshots/03-login-dark.png) | ![设置页](docs/screenshots/04-settings-light.png) |
+
+---
+
 ## ✨ 核心特性
 
 ### 高并发原生下载引擎
